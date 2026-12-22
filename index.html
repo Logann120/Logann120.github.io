@@ -76,7 +76,7 @@
               <div>
                 <p class="tag">Scheduling &amp; optimization</p>
                 <h3>Math Center Planner <svg aria-hidden="true"><use href="assets/visuals/icons.svg#external"/></svg></h3>
-                <p>A tool I built to match tutor availability with student needs across three campuses and online.</p>
+                <p>I built a constraint model that minimizes gaps in tutoring coverage across three campuses and online.</p>
               </div>
             </a>
           </article>
@@ -86,7 +86,7 @@
               <div>
                 <p class="tag">Math education</p>
                 <h3>MathForge <svg aria-hidden="true"><use href="assets/visuals/icons.svg#external"/></svg></h3>
-                <p>Choose a college algebra topic and get a worksheet, a practice quiz and a checked answer key.</p>
+                <p>MathForge generates college algebra worksheets and verifies the answer keys symbolically with SymPy.</p>
               </div>
             </a>
           </article>
@@ -94,55 +94,78 @@
             <a class="card" href="#car" data-project>
               <img src="assets/visuals/mountain.svg" width="640" height="370" alt="">
               <div>
-                <p class="tag">Reinforcement learning</p>
+                <p class="tag">Continuous control</p>
                 <h3>Mountain Car <svg aria-hidden="true"><use href="assets/visuals/icons.svg#external"/></svg></h3>
-                <p>How can a car climb a hill when its engine is too weak to drive straight up? It has to learn to back up first.</p>
+                <p>I trained a neural network to control a car’s thrust using only its position and velocity in a simulated valley.</p>
               </div>
             </a>
           </article>
         </div>
         <div class="case-studies">
           <article id="planner">
-            <p class="tag">Scheduling &amp; optimization</p>
+            <p class="tag">OR-Tools CP-SAT · WebAssembly</p>
             <h3>Math Center Planner</h3>
-            <p>Two schedules can use the same number of staff hours and leave students with very different access to help. I wanted to see where we needed tutors before I published the week’s schedule.</p>
-            <h4>How it works</h4>
-            <p>The planner compares staff availability and hour limits with the coverage each location needs. It proposes shifts and shows me where a gap remains. I can adjust a shift, check the result and publish the revised schedule.</p>
+            <p>My scheduling model uses binary variables to assign tutors to sites and time slots. It keeps existing shifts fixed and enforces availability, shift lengths and weekly hour limits.</p>
             <div class="example">
-              <h4>One shift, two options</h4>
-              <p>Suppose a center has coverage until noon and needs a tutor through 4 p.m. A four-hour shift starting at 11 a.m. leaves the final hour open. Starting at noon fills the gap with the same hours.</p>
+              <h4>Measuring coverage gaps</h4>
+              <div class="equation" role="math" aria-label="Minimize the sum over sites and intervals of interval duration times the positive difference between required and scheduled tutors.">
+                <span>min</span> <span class="sum">∑<sub>s, t</sub></span> <span>Δ<i>t</i> · max(0, <i>R</i><sub>s,t</sub> − <i>A</i><sub>s,t</sub>)</span>
+              </div>
+              <p>For each site <i>s</i> and interval <i>t</i>, I multiply the shortfall between required tutors (<i>R</i>) and tutors on duty (<i>A</i>) by the interval length in minutes (Δ<i>t</i>). Extra staffing elsewhere can’t offset a gap.</p>
             </div>
+            <h4>Ten objectives in priority order</h4>
+            <p>CP-SAT minimizes uncovered tutor-minutes first. Each stage preserves earlier scores, so the solver can improve course coverage or balance workloads without increasing the staffing shortfall.</p>
+            <details>
+              <summary>Solver execution and validation <svg aria-hidden="true"><use href="assets/visuals/icons.svg#plus"/></svg></summary>
+              <p>The solver runs in a browser worker using WebAssembly. Within the default two-minute limit, it may prove that no feasible schedule on the grid offers better staffing coverage, even if later objectives remain unresolved. The planner reports which stages reached a proven optimum. The server rechecks proposed shifts before saving them.</p>
+            </details>
             <a class="link" href="mailto:logannoonan120@gmail.com?subject=Math%20Center%20Planner">Ask me about the planner <svg aria-hidden="true"><use href="assets/visuals/icons.svg#mail"/></svg></a>
           </article>
           <article id="mathforge">
             <p class="tag">Python · Streamlit · SymPy</p>
             <h3>MathForge</h3>
-            <p>I built MathForge for instructors who want another version of an algebra exercise with a worked solution. Choose from five topics and three difficulty levels. SymPy checks the answers before export.</p>
+            <p>I built a Python library that generates algebra problems, worked solutions and practice quizzes from the same set of rules. Instructors can choose from five topics and three difficulty levels in Streamlit.</p>
             <div class="example">
-              <h4>Try a sample problem</h4>
-              <p class="equation">4x + 5 = 17</p>
-              <details>
-                <summary>Show the solution <svg aria-hidden="true"><use href="assets/visuals/icons.svg#plus"/></svg></summary>
-                <p>Subtract 5 from both sides to get 4x = 12. Divide both sides by 4 to get <strong>x = 3</strong>. Check by substituting 3 into the original equation. Four times three plus five equals 17.</p>
-              </details>
+              <h4>Quadratics from paired roots</h4>
+              <div class="equation polynomial">(<i>x</i> + 1)(<i>x</i> − 3) = <i>x</i>² − 2<i>x</i> − 3</div>
+              <p>One template pairs integer roots of opposite signs whose sum is 2. Changing the roots from −1 and 3 to −2 and 4 changes the constant from −3 to −8 while keeping the linear term at −2<i>x</i>.</p>
             </div>
-            <a class="link" href="https://github.com/Logann120/MathForge">View MathForge on GitHub <svg aria-hidden="true"><use href="assets/visuals/icons.svg#external"/></svg></a>
+            <h4>Symbolic validation</h4>
+            <p>SymPy substitutes both roots into the generated equation. If either root produces a nonzero residual, MathForge stops generating the worksheet.</p>
+            <details>
+              <summary>What the regression tests check <svg aria-hidden="true"><use href="assets/visuals/icons.svg#plus"/></svg></summary>
+              <p>Tests check <strong>mathematical equivalence</strong> across different answer formats. They verify that factored expressions expand to the original polynomial and that ordered pairs satisfy both equations in a linear system.</p>
+            </details>
+            <a class="link" href="https://github.com/Logann120/MathForge/blob/main/generator/topics/quadratic_equations.py">View the generator on GitHub <svg aria-hidden="true"><use href="assets/visuals/icons.svg#external"/></svg></a>
           </article>
           <article id="car">
             <p class="tag">Python · TensorFlow · Gym</p>
             <h3>Mountain Car</h3>
-            <p>The car starts in a valley. Accelerating toward the flag feels like the obvious move, but the car stalls partway up the slope. Going backward first gives it room to build momentum.</p>
-            <h4>How the car learns</h4>
-            <p>I used an actor–critic model. The actor uses the car’s position and velocity to choose how hard to push in either direction. The critic estimates how well the car is doing, helping the actor improve its next decision.</p>
-            <a class="link" href="https://github.com/Logann120/MountainCarContinuous_AC">View the experiment on GitHub <svg aria-hidden="true"><use href="assets/visuals/icons.svg#external"/></svg></a>
+            <p>In Gym’s Mountain Car environment, the engine lacks the power to climb directly to the goal. I trained a stochastic policy to choose the direction and magnitude of thrust at each step, using momentum to climb the slope.</p>
+            <div class="example">
+              <h4>One evaluation episode</h4>
+              <dl class="metrics">
+                <div><dt>Total reward</dt><dd>94.60</dd></div>
+                <div><dt>Time steps</dt><dd>323</dd></div>
+                <div><dt>Parameters</dt><dd>1,093</dd></div>
+              </dl>
+              <p>I recorded this run after five training episodes. Estimating average performance would require repeated trials.</p>
+            </div>
+            <h4>From state to action</h4>
+            <p>I normalized position and velocity to the range [−1, 1]. A custom Keras layer samples a thrust value from a Johnson S<sub>U</sub> distribution, then the controller clips it to the same range before applying it in the simulation.</p>
+            <details>
+              <summary>Training objective <svg aria-hidden="true"><use href="assets/visuals/icons.svg#plus"/></svg></summary>
+              <p>I scored sampled actions against a reference distribution that depends on the sign of velocity. A separate output estimates the immediate reward. The combined loss gives 90% weight to the policy loss and 10% to the reward prediction error.</p>
+            </details>
+            <a class="link" href="https://github.com/Logann120/MountainCarContinuous_AC/blob/main/AC.ipynb">View the experiment notebook <svg aria-hidden="true"><use href="assets/visuals/icons.svg#external"/></svg></a>
           </article>
         </div>
         <details class="archive">
           <summary>More projects <svg aria-hidden="true"><use href="assets/visuals/icons.svg#plus"/></svg></summary>
           <div class="extra">
-            <a href="https://github.com/Logann120/sports_deep_learning"><strong>Predicting NFL outcomes</strong><span>I used 22 team statistics from the previous three games to train a neural network in TensorFlow.</span><svg aria-hidden="true"><use href="assets/visuals/icons.svg#external"/></svg></a>
-            <a href="data_viz_poster/Data-Visualization-Poster-Project.pdf"><strong>Air travel during COVID-19</strong><span>Our research poster compares changes in air travel across states during the pandemic. (PDF)</span><svg aria-hidden="true"><use href="assets/visuals/icons.svg#external"/></svg></a>
-            <a href="https://github.com/Logann120/GAN_Deep_Learning"><strong>Generating images with PyTorch</strong><span>I trained two networks together, one to generate grayscale images and one to distinguish them from the originals.</span><svg aria-hidden="true"><use href="assets/visuals/icons.svg#external"/></svg></a>
+            <a href="https://github.com/Logann120/sports_deep_learning"><strong>Predicting NFL outcomes</strong><span>I aggregated 22 statistics per team over rolling three-game windows and trained a 1D convolutional network to predict home-team wins.</span><svg aria-hidden="true"><use href="assets/visuals/icons.svg#external"/></svg></a>
+            <a href="data_viz_poster/Data-Visualization-Poster-Project.pdf"><strong>Air travel during COVID-19</strong><span>We compared monthly flight counts and passenger load factors across states to measure changes in air travel from 2019 to 2020. (PDF)</span><svg aria-hidden="true"><use href="assets/visuals/icons.svg#external"/></svg></a>
+            <a href="https://github.com/Logann120/GAN_Deep_Learning"><strong>Generating images with PyTorch</strong><span>I trained a generative adversarial network to map 100-dimensional Gaussian noise to 96 × 128 grayscale images.</span><svg aria-hidden="true"><use href="assets/visuals/icons.svg#external"/></svg></a>
           </div>
         </details>
       </div>

@@ -133,19 +133,30 @@ footer {background:#0d3938;color:var(--paper)}
 .bottom {border-top:1px solid #40605f;padding:24px 0;color:#d7e2dd;font-size:.9rem}
 .bottom a {font-weight:400;color:inherit}
 .case-studies>article {margin:35px auto;max-width:65ch}
-dialog {width:min(560px,92%);border:none;border-radius:16px;padding:42px;color:var(--ink);background:var(--paper);max-height:88dvh;overscroll-behavior:contain}
+dialog {width:min(640px,92%);border:none;border-radius:16px;padding:38px 42px;color:var(--ink);background:var(--paper);max-height:90dvh;overscroll-behavior:contain}
 dialog::backdrop {background:#092b2bb0;backdrop-filter:blur(4px)}
 body:has(dialog[open]) {overflow:hidden}
 dialog>button {position:absolute;top:20px;right:20px}
 #detail .tag {margin-right:36px}
 #detail h3,.case-studies h3 {font-size:2.2rem;margin:15px 0 20px}
 #detail h4,.case-studies h4 {margin:21px 0 5px}
-#detail .link,.case-studies .link {margin-top:25px}
+#detail .link,.case-studies .link {margin-top:19px}
 .example {background:#e8f1ea;border-radius:10px;padding:18px 22px;margin-top:20px}
 #detail .example h4,.case-studies .example h4 {margin-top:0}
-.equation {font:1.65rem var(--serif);margin:14px 0}
-.example summary {padding:12px 0 0}
-.example details p {margin-top:12px}
+.equation {font:clamp(1rem,4.8vw,1.55rem)/1.4 Georgia,serif;color:#0a594f;margin:12px 0 18px;text-align:center}
+.equation:not(.polynomial) {display:flex;align-items:center;justify-content:center;gap:.48em}
+.sum {position:relative;font-size:1.36em;line-height:1.1;margin-bottom:.15em}
+.equation sub {font-style:italic;font-size:.62em;line-height:0}
+.sum sub {position:absolute;left:50%;transform:translateX(-50%);top:115%;white-space:nowrap;font-size:.45em}
+.polynomial {margin-bottom:12px}
+.metrics {display:grid;grid-template-columns:repeat(3,1fr);text-align:center;margin:16px 0}
+.metrics div {display:flex;flex-direction:column-reverse}
+.metrics div+div {border-left:1px solid #b8d2c7}
+.metrics dt {font-size:.85rem;color:var(--text)}
+.metrics dd {font:1.78rem var(--serif);margin:0;color:var(--teal)}
+:is(.case-studies,#detail) details {margin-top:19px;border-bottom:1px solid var(--line)}
+:is(.case-studies,#detail) summary {padding:13px 0;line-height:1.4;font-size:.96rem}
+:is(.case-studies,#detail) details p {padding-bottom:16px}
 .policy {max-width:72ch;margin:70px auto;padding-inline:24px}
 .policy h1 {font-size:3rem}
 .policy h2 {font-size:1.7rem;margin:1.5em 0 .4em}
@@ -243,6 +254,11 @@ dialog>button {position:absolute;top:20px;right:20px}
   dialog>button {top:12px;right:12px}
   #detail h3 {font-size:1.8rem}
   .example {padding:14px 16px}
+  .metrics {margin-inline:-8px}
+  .metrics dt {font-size:.76rem}
+  .metrics dd {font-size:1.45rem}
+  #detail .tag {font-size:.68rem}
+  #detail .link {font-size:.92rem}
 }
 @media(max-width:430px) {
   .bar {gap:6px}
