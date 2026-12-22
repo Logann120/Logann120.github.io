@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 370">
+  <title>Mountain Car climbing toward a flag</title>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#97b6d8"/><stop offset=".8" stop-color="#f9e1c7"/></linearGradient>
+    <linearGradient id="range" x2=".2" y2="1"><stop stop-color="#698da9"/><stop offset="1" stop-color="#c7d9dc"/></linearGradient>
+    <linearGradient id="land" x2=".5" y2=".8"><stop stop-color="#204966"/><stop offset="1" stop-color="#142e4a"/></linearGradient>
+    <path id="pine" d="M0 0l-6 16h3l-6 12h4l-6 12h9v6h4v-6h9L5 28h4L3 16h3z"/>
+    <g id="trees">
+      <use href="#pine" transform="translate(0 12) scale(.75)"/><use href="#pine" x="14"/><use href="#pine" transform="translate(28 21) scale(.65)"/><use href="#pine" transform="translate(39 14) scale(.82)"/>
+    </g>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h640v370H0z"/>
+  <circle cx="439" cy="104" r="51" fill="#fff1c7"/>
+  <path fill="#fffaeb" opacity=".47" d="M306 61q23-7 34-4t24 5h47l-18 4h-83l-27-3zm-301 35 45-6 45 6 24 4H27zm450 29 60-4 35 6h-86z"/>
+  <path fill="url(#range)" d="M0 162 40 138 71 145 118 104 132 106 170 67 192 89 205 88 278 160 317 117 341 141 358 144 402 190 470 160 526 130 590 156 640 123V370H0z"/>
+  <path fill="#f5f2eb" opacity=".87" d="m115 107 17-1 38-39 22 22 13-1 45 44-47-27-11 5-16-24-4 13-20 8-25 23 12-22-23 7zm178 37 24-27 24 24 14 4 21 21-35-16-13 4-12-26z"/>
+  <path fill="#497299" d="m0 125 76 47 27-7 70 20 41-18 18 11 19-3 42 21 95 31 70-41 182-36v220H0z"/>
+  <path fill="#345c7e" d="M0 152Q110 159 233 240T640 112V370H0z"/>
+  <g fill="#345c7e"><use href="#trees" x="10" y="119"/><use href="#trees" x="56" y="130"/><use href="#trees" x="93" y="143"/><use href="#trees" x="135" y="162"/><use href="#trees" x="164" y="174"/><use href="#trees" x="542" y="126"/><use href="#trees" x="573" y="116"/><use href="#trees" x="610" y="94"/></g>
+  <g transform="translate(526 53)"><path stroke="#173753" stroke-width="4" d="M0 0v113"/><path fill="#d9522f" d="M2 3 62 21 2 40z"/><circle r="4.3" fill="#173753"/></g>
+  <path fill="url(#land)" stroke="#fcf1dc" stroke-width="4" d="M-10 180C106 180 145 320 272 320S451 142 584 142Q619 142 650 161V390H-10z"/>
+  <path d="M-10 199C106 199 145 339 272 339S451 161 584 161Q619 161 650 180" stroke="#9fb6c8" opacity=".6" stroke-width="2.2" stroke-dasharray="17 14" fill="none"/>
+  <g transform="translate(395 254) rotate(-39)" stroke="#132e45" stroke-width="3.5">
+    <path fill="#ef8243" d="M-46-29q0-7 7-7l9-1 10-19q2-4 7-4h31q4 0 8 6l12 17 13 4q5 2 5 7v11q0 6-5 6h-93q-4 0-4-6z"/>
+    <path fill="#fcf6da" d="m-22-37 9-16H0v16zm29-16h12l11 16H7z"/>
+    <path stroke="#b04324" d="M-42-25h94"/><path stroke="#fcf6da" stroke-width="5" d="M47-27h6"/>
+    <g fill="#122e46"><circle cx="-26" cy="-11" r="12"/><circle cx="34" cy="-11" r="12"/></g>
+    <g fill="#f7e1bc"><circle cx="-26" cy="-11" r="6.5"/><circle cx="34" cy="-11" r="6.5"/></g>
+  </g>
+  <path d="m314 280 29-23m-29 42 44-34m-17 26 16-13" stroke="#fff5df" stroke-width="3" stroke-linecap="round"/>
+</svg>

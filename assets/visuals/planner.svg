@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 370" fill="none">
+  <title>Sample weekly tutoring schedule</title>
+  <defs>
+    <linearGradient id="wash" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#badbce"/><stop offset="1" stop-color="#79b4aa"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" width="160%" y="-30%" height="160%">
+      <feDropShadow dx="7" dy="14" stdDeviation="14" flood-color="#174a42" flood-opacity=".22"/>
+    </filter>
+    <pattern id="dot" width="21" height="21" patternUnits="userSpaceOnUse">
+      <circle cx="11" cy="11" r="1.2" fill="#426e64" opacity=".27"/>
+    </pattern>
+    <g id="day">
+      <rect width="73" height="50" rx="6" fill="currentColor"/>
+      <path d="M10 10v30" stroke="#fff" opacity=".65" stroke-linecap="round" stroke-width="3"/>
+    </g>
+    <g id="long">
+      <rect width="73" height="103" rx="6" fill="currentColor"/>
+      <path d="M10 10v83" stroke="#fff" opacity=".65" stroke-linecap="round" stroke-width="3"/>
+    </g>
+  </defs>
+  <path fill="url(#wash)" d="M0 0h640v370H0z"/>
+  <path fill="url(#dot)" d="M0 0h640v370H0z"/>
+  <g transform="rotate(-7 315 205) translate(56 56)" filter="url(#shadow)">
+    <rect width="520" height="395" rx="17" fill="#fefffc"/>
+    <path d="M0 17Q0 0 17 0H503Q520 0 520 17V65H0Z" fill="#134e4b"/>
+    <g transform="translate(26 19)" stroke="#f9fdf6" stroke-width="2.5" stroke-linecap="round">
+      <rect width="26" height="25" y="2" rx="4"/>
+      <path d="M0 10h26m-20-11v6m14-6v6"/>
+    </g>
+    <text x="67" y="40" fill="#fff" font-family="Arial,sans-serif" font-weight="bold" font-size="21">Weekly schedule</text>
+    <g stroke="#dcf3eb" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m452 26-7 7 7 7m32-14 7 7-7 7"/>
+    </g>
+    <g stroke="#d9e5df" stroke-width="1.5">
+      <path d="M22 116H498M22 173H498M22 230H498M22 287H498M22 344H498M77 66V370M161 66V370M245 66V370M329 66V370M413 66V370"/>
+    </g>
+    <g font-family="Arial,sans-serif" font-weight="bold" font-size="15" fill="#42605b" text-anchor="middle">
+      <text x="119" y="96">Mon</text><text x="203" y="96">Tue</text><text x="287" y="96">Wed</text><text x="371" y="96">Thu</text><text x="455" y="96">Fri</text>
+    </g>
+    <g font-family="Arial,sans-serif" font-size="14" fill="#577470" text-anchor="end">
+      <text x="64" y="147">9 am</text><text x="64" y="204">10 am</text><text x="64" y="261">11 am</text><text x="64" y="318">12 pm</text>
+    </g>
+    <use href="#long" x="83" y="122" color="#5ca694"/>
+    <use href="#day" x="167" y="178" color="#e7ae66"/>
+    <use href="#long" x="251" y="122" color="#92b8dd"/>
+    <use href="#long" x="335" y="178" color="#4ca291"/>
+    <use href="#day" x="419" y="122" color="#edb671"/>
+    <use href="#long" x="83" y="290" color="#92b8dd"/>
+    <use href="#long" x="167" y="232" color="#4ca291"/>
+    <use href="#day" x="251" y="290" color="#e7ae66"/>
+    <use href="#long" x="419" y="232" color="#92b8dd"/>
+  </g>
+</svg>
