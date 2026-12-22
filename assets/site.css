@@ -110,7 +110,8 @@ details[open]>summary svg {transform:rotate(45deg)}
 .extra a:hover strong {color:var(--teal);text-decoration:underline}
 .split {display:grid;grid-template-columns:33% 1fr;gap:9%}
 .split+.split {border-top:1px solid var(--line)}
-.portrait {margin-top:28px;border-radius:50%;width:88px}
+.portrait {margin-top:28px;border-radius:50%;width:88px;aspect-ratio:1;overflow:hidden}
+.portrait img {width:175%;max-width:none;transform:translate(-24.5%,-4.5%)}
 .aside p {margin:20px 0;max-width:20em;font-size:1.09rem}
 .entries article {padding:32px 0;border-top:1px solid var(--line)}
 .entries>article:first-child {border:0;padding-top:3px}
