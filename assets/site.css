@@ -54,15 +54,21 @@ nav a[aria-current]::after,nav a:hover::after {transform:scaleX(1)}
 .primary:hover {background:#08483f;border-color:#08483f}
 .menu {display:none;background:transparent;border:none;width:44px;height:44px}
 .menu svg {width:25px;height:25px}
-.intro {display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:12px;padding:clamp(40px,3.15vw,56px) 0 clamp(48px,3.7vw,66px)}
+.intro {display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:12px;padding:44px 0}
 .bio {position:relative;z-index:1}
+.identity {display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:clamp(14px,1.6vw,24px);margin-bottom:clamp(18px,1.7vw,28px)}
+.portrait {grid-row:1/3;position:relative;width:min(8.45vw,118px);aspect-ratio:1;border-radius:50%;overflow:hidden;box-shadow:0 0 0 4px var(--paper),0 0 0 5px #acc9c1}
+.portrait img {position:absolute;inset:0 auto auto 0;width:163%;max-width:none;transform:translate(-22%,-2.8%)}
 .kicker,.date,.tag,.figure-number {font: .82rem/1.45 var(--mono);text-transform:uppercase;letter-spacing:.09em;color:var(--teal)}
 .kicker {display:flex;align-items:center;gap:14px;font-size:.86rem;font-weight:700;letter-spacing:.12em}
 .kicker::before {content:"";width:38px;height:2px;background:var(--teal)}
+.identity .kicker {align-self:end;flex-wrap:wrap;gap:0 .66em;font-size:clamp(.6875rem,.86vw,.76rem);letter-spacing:.064em}
+.identity .kicker::before {width:min(1.65vw,26px)}
 h1,h2,h3 {font:400 1em/1.13 var(--serif);letter-spacing:-.046em;text-wrap:balance}
 h1 {font-size:clamp(3.7rem,6.3vw,5.55rem);letter-spacing:-.049em;line-height:1.1;margin:20px 0 22px}
 h1 span {color:var(--teal)}
-.lede {font-size:clamp(1.14rem,1.47vw,1.32rem);line-height:1.62;color:var(--text);max-width:26em;letter-spacing:-.008em}
+.identity h1 {align-self:start;font-size:min(4.8vw,4.25rem);line-height:1.06;margin:10px 0 0}
+.lede {font-size:clamp(1.05rem,1.37vw,1.25rem);line-height:1.62;color:var(--text);max-width:28.8em;letter-spacing:-.008em;text-wrap:pretty}
 .actions {gap:14px;margin-top:32px}
 .social {gap:26px;margin-top:30px}
 .social a {font-size:.94rem;gap:9px}
@@ -189,8 +195,6 @@ details[open]>summary svg {transform:rotate(45deg)}
 .extra a:hover strong {color:var(--teal);text-decoration:underline}
 .split {display:grid;grid-template-columns:33% 1fr;gap:9%}
 .split+.split {border-top:1px solid var(--line)}
-.portrait {margin-top:28px;border-radius:50%;width:152px;aspect-ratio:1;overflow:hidden}
-.portrait img {width:175%;max-width:none;transform:translate(-24.5%,-4.5%)}
 .aside p {margin:20px 0;max-width:20em;font-size:1.09rem}
 .entries article {padding:32px 0;border-top:1px solid var(--line)}
 .entries>article:first-child {border:0;padding-top:3px}
@@ -261,12 +265,11 @@ dialog>button {position:absolute;top:13px;right:18px;z-index:2;background:var(--
   .card>div {padding:20px}
   .tag {font-size:.69rem}
   .social {gap:20px}
-  h1 {font-size:6.68vw}
+  .identity .kicker::before {display:none}
   .split {gap:6%}
 }
 @media(max-width:900px) {
   :root {--bar:72px}
-  .intro {padding:54px 0}
   .bar {gap:12px}
   .brand {font-size:1.34rem;gap:7px}
   .brand img {width:36px}
@@ -290,6 +293,11 @@ dialog>button {position:absolute;top:13px;right:18px;z-index:2;background:var(--
 }
 @media(max-width:1020px) {
   :root {--bar:68px}
+  .identity {row-gap:17px;margin-bottom:17px}
+  .portrait {grid-row:1;width:clamp(75px,20vw,102px);margin-left:4px}
+  .identity .kicker {align-self:center;align-items:flex-start;flex-direction:column;font-size:clamp(.66rem,2.71vw,.875rem);letter-spacing:.115em;line-height:1.7}
+  .identity .kicker [aria-hidden] {display:none}
+  .identity h1 {grid-column:1/-1;margin:0;font-size:6.35vw}
   .wrap {width:min(88%,560px)}
   .bar {gap:10px;width:90%}
   .nav-contact {margin-left:auto;min-height:37px}
@@ -312,8 +320,8 @@ dialog>button {position:absolute;top:13px;right:18px;z-index:2;background:var(--
   nav {left:0;right:0}
 }
 @media(max-width:760px) {
-  .intro {grid-template-columns:100%;gap:20px;padding:48px 0 36px}
-  h1 {font-size:clamp(2.58rem,12.75vw,4.75rem);margin:14px 0 18px}
+  .intro {grid-template-columns:100%;gap:43px;padding:30px 0}
+  .identity h1 {font-size:min(12.75vw,4.75rem)}
   .kicker {font-size:clamp(.61rem,2.52vw,.76rem);gap:9px;letter-spacing:.055em}
   .kicker::before {width:19px}
   .feature .kicker {font-size:clamp(.6rem,2.6vw,.74rem)}
@@ -343,8 +351,7 @@ dialog>button {position:absolute;top:13px;right:18px;z-index:2;background:var(--
   .extra span {grid-area:2/1/3/3}
   .split {padding:46px 0;gap:34px}
   .aside p {max-width:none;font-size:1rem;margin:16px 0}
-  .portrait {float:left;width:104px;margin:18px 18px 8px 0}
-  .aside .link {clear:both;display:flex;width:fit-content}
+  .aside .link {display:flex;width:fit-content}
   .entries article {padding-block:26px}
   .entries article p:last-child,.role-summary {font-size:1rem}
   .entries summary {padding-bottom:0}
