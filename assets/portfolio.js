@@ -54,7 +54,10 @@
     const cases = document.querySelector('.case-studies');
     cases.hidden = true;
     const cards = [...document.querySelectorAll('[data-project]')];
-    function showProject(card) {
+    const closeButton = dialog.querySelector('button');
+    let origin = null;
+    function showProject(card, from) {
+      origin = from;
       const copy = document.querySelector(card.hash).cloneNode(true);
       copy.removeAttribute('id');
       copy.querySelector('h3').id = 'detail-heading';
@@ -64,32 +67,53 @@
     }
     // Keep each case study shareable. Back and Forward follow the dialog state.
     function openLinkedProject() {
-      const card = cards.find(c => c.hash === location.hash);
+      const from = history.state?.project === location.hash ? history.state.origin : null;
+      const trigger = cards[from?.index];
+      const card = trigger?.hash === location.hash ? trigger : cards.find(c => c.hash === location.hash);
       if (!card) {
         if (dialog.open) dialog.close();
+        const previous = origin;
+        origin = null;
+        // A reader may have scrolled far from the URL's section before opening a project.
+        if (previous?.url === location.href) {
+          requestAnimationFrame(() => {
+            const link = cards[previous.index];
+            if (!link || dialog.open || previous.url !== location.href) return;
+            link.focus({preventScroll: true});
+            if (previous.width === window.innerWidth) {
+              window.scrollTo({top: previous.scrollY, behavior: 'instant'});
+            } else {
+              link.scrollIntoView({block: 'center', behavior: 'instant'});
+            }
+          });
+        }
         return;
       }
       if (!dialog.open) card.focus({preventScroll: true});
-      showProject(card);
+      showProject(card, from);
     }
-    cards.forEach(card => {
+    cards.forEach((card, index) => {
       card.setAttribute('aria-haspopup', 'dialog');
       card.addEventListener('click', e => {
         if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
         e.preventDefault();
-        history.pushState({project: card.hash}, '', card.hash);
-        showProject(card);
+        // The Planner has separate links in Projects and Experience.
+        const from = {index, url: location.href, scrollY: window.scrollY, width: window.innerWidth};
+        history.pushState({project: card.hash, origin: from}, '', card.hash);
+        showProject(card, from);
       });
     });
     dialog.addEventListener('close', () => {
-      if (!cards.some(card => card.hash === location.hash)) return;
+      const card = cards.find(c => c.hash === location.hash);
+      if (dialog.open || !card) return;
       if (history.state?.project === location.hash) history.back();
       else {
         history.replaceState(null, '', '#projects');
-        document.querySelector('#projects').scrollIntoView();
+        card.focus({preventScroll: true});
+        card.scrollIntoView({block: 'center', behavior: 'instant'});
       }
     });
-    dialog.querySelector('button').addEventListener('click', () => dialog.close());
+    closeButton.addEventListener('click', () => dialog.close());
     dialog.addEventListener('click', e => {
       if (e.target !== dialog) return;
       const box = dialog.getBoundingClientRect();
@@ -97,6 +121,12 @@
     });
     window.addEventListener('hashchange',openLinkedProject);
     openLinkedProject();
+    // Initial fragment navigation can move focus after showModal().
+    window.addEventListener('pageshow', () => {
+      requestAnimationFrame(() => {
+        if (dialog.open && !dialog.contains(document.activeElement)) closeButton.focus();
+      });
+    });
   }
 
   const copy = document.getElementById('copy');

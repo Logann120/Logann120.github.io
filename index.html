@@ -20,7 +20,7 @@
   <link rel="preload" href="assets/fonts/DMSans_400Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/site.css?v=portfolio-26">
   <script defer src="assets/surfaces.js"></script>
-  <script defer src="assets/portfolio.js?v=portfolio-26"></script>
+  <script defer src="assets/portfolio.js?v=aefd23145d"></script>
 </head>
 <body id="top">
   <a class="skip" href="#about">Skip to content</a>
@@ -44,10 +44,10 @@
       <div class="bio">
         <p class="kicker">Educator · Data scientist · Academic leader</p>
         <h1 id="name">Logan Noonan<span>.</span></h1>
-        <p class="lede">I lead the Math Center at Metropolitan Community College and teach math and computer science. I use AI coding tools to build and test software for scheduling tutors and creating algebra worksheets.</p>
+        <p class="lede">I lead the Math Center at Metropolitan Community College and teach mathematics and computer science. I combine mathematical modeling, data science and AI-assisted software engineering to improve instruction, strengthen academic support and solve complex operational problems.</p>
         <div class="actions">
           <a class="btn primary" href="#projects">View projects <svg class="down" aria-hidden="true"><use href="assets/visuals/icons.svg#arrow"/></svg></a>
-          <a class="btn" href="personals/Logan_Noonan.pdf?v=20261224" download="Logan_Noonan.pdf"><svg aria-hidden="true"><use href="assets/visuals/icons.svg#download"/></svg> Résumé</a>
+          <a class="btn" href="personals/Logan_Noonan.pdf?v=f56b763caf" download="Logan_Noonan.pdf"><svg aria-hidden="true"><use href="assets/visuals/icons.svg#download"/></svg> Résumé</a>
         </div>
         <div class="social">
           <a href="mailto:logannoonan120@gmail.com"><svg aria-hidden="true"><use href="assets/visuals/icons.svg#mail"/></svg>Email</a>
@@ -205,19 +205,21 @@
           <article id="nfl">
             <p class="tag">Python · TensorFlow</p>
             <h3>Predicting NFL outcomes</h3>
-            <p>Can a team’s last three games help predict its next one? I aggregated 22 statistics per team over rolling three-game windows and used a one-dimensional convolutional network to predict whether the home team would win.</p>
+            <p>Can a team’s last three games help predict its next one? In my 2021 study, I trained a one-dimensional convolutional neural network to predict whether the home team would win. The model used 27 inputs, including statistics from each team’s three most recent games.</p>
             <div class="example">
-              <h4>Games from 2009 through 2018</h4>
+              <h4>2021 study · NFL seasons from 2009 through 2018</h4>
               <dl class="metrics">
                 <div><dt>Teams</dt><dd>32</dd></div>
                 <div><dt>Training accuracy</dt><dd>66.56%</dd></div>
                 <div><dt>Test accuracy</dt><dd>60.07%</dd></div>
               </dl>
-              <p>The model’s accuracy dropped by 6.49 percentage points on games it hadn’t seen during training.</p>
+              <p>The model picked the winner in 346 of 576 test games. Always picking the home team would have given 338 correct predictions.</p>
             </div>
+            <h4>2023 implementation</h4>
+            <p>I later expanded the model to 47 inputs, including 22 statistics per team calculated over a rolling three-game window. The accuracy figures above are for the original 27-input model.</p>
             <div class="resources">
-              <a class="link" href="sports_outcomes/Deep-Learning-Project-Tensorflow.pdf">Read the report (PDF) <svg aria-hidden="true"><use href="assets/visuals/icons.svg#external"/></svg></a>
-              <a class="link" href="https://github.com/Logann120/sports_deep_learning">View code on GitHub <svg aria-hidden="true"><use href="assets/visuals/icons.svg#external"/></svg></a>
+              <a class="link" href="sports_outcomes/Deep-Learning-Project-Tensorflow.pdf">Read the 2021 report (PDF) <svg aria-hidden="true"><use href="assets/visuals/icons.svg#external"/></svg></a>
+              <a class="link" href="https://github.com/Logann120/sports_deep_learning">View the 2023 code on GitHub <svg aria-hidden="true"><use href="assets/visuals/icons.svg#external"/></svg></a>
             </div>
           </article>
           <article id="gan">
@@ -231,7 +233,7 @@
           </article>
         </div>
         <div class="extra">
-          <a href="#nfl" data-project><strong>Predicting NFL outcomes</strong><span>I used 10 seasons of team statistics to train a 1D convolutional network. It predicted the winner in 60.07% of test games.</span><svg aria-hidden="true"><use href="assets/visuals/icons.svg#external"/></svg></a>
+          <a href="#nfl" data-project><strong>Predicting NFL outcomes</strong><span>I used ten seasons of NFL data to predict home wins. My 2021 model achieved 60.07% accuracy on the test set.</span><svg aria-hidden="true"><use href="assets/visuals/icons.svg#external"/></svg></a>
           <a href="data_viz_poster/Data-Visualization-Poster-Project.pdf"><strong>Air travel during COVID-19</strong><span>Our team compared flight counts and the percentage of seats filled across states to show how air travel changed from 2019 to 2020. (PDF)</span><svg aria-hidden="true"><use href="assets/visuals/icons.svg#external"/></svg></a>
           <a href="#gan" data-project><strong>Image generation with PyTorch</strong><span>I trained a generative adversarial network to turn random noise into grayscale images. I tracked both networks’ losses over 35,000 training epochs.</span><svg aria-hidden="true"><use href="assets/visuals/icons.svg#external"/></svg></a>
         </div>
@@ -243,14 +245,14 @@
         <div class="portrait">
           <img src="images/headshot.webp" width="400" height="400" loading="lazy" alt="Logan Noonan">
         </div>
-        <p>I joined MCC as a tutor in 2018. Today, I lead the Math Center across three campuses and coordinate staffing with our online team.</p>
+        <p>I joined MCC as a tutor in 2018. Today, I supervise Math Center staff at Fort Omaha, South Omaha and Elkhorn Valley, as well as online.</p>
         <ol class="timeline" aria-label="Math Center career progression">
           <li><span>2018</span>Math Center Associate</li>
           <li><span>2025</span>Educational Specialist</li>
           <li><span>2026</span>Math Center Supervisor</li>
         </ol>
         <p class="perspective">Whether I’m working through a math problem or reading a student’s Python code, I want to hear how they got to their answer.</p>
-        <a class="link" href="personals/Logan_Noonan.pdf?v=20261224">View résumé (PDF) <svg aria-hidden="true"><use href="assets/visuals/icons.svg#external"/></svg></a>
+        <a class="link" href="personals/Logan_Noonan.pdf?v=f56b763caf">View résumé (PDF) <svg aria-hidden="true"><use href="assets/visuals/icons.svg#external"/></svg></a>
       </div>
       <div class="entries">
         <article>
@@ -258,11 +260,12 @@
           <h3>Math Center Supervisor</h3>
           <p class="school">Metropolitan Community College</p>
           <div class="role-summary">
-            <p>I oversee daily operations at Fort Omaha, South Omaha and Elkhorn Valley and work with the online supervisor to coordinate tutoring coverage.</p>
+            <p>I oversee Math Center operations across all three MCC campuses and online, with responsibility for personnel management, staff development, strategic planning and resource allocation.</p>
             <ul>
-              <li>I interview and hire tutors, coordinate training and coach staff on how to support students.</li>
-              <li>I compare student visits with upcoming course schedules to forecast demand by campus, subject and time of day.</li>
-              <li>For the winter quarter, I coordinated a weekly schedule covering 383 paid staff hours. I also work with college leadership to expand the use of the Math Center Planner.</li>
+              <li>I interview, hire and train tutors, then coach them on how to support students.</li>
+              <li>I compare student visit records with each campus’s projected course schedule to estimate how many tutors we’ll need by subject and time of day.</li>
+              <li>I use the Math Center Planner, a scheduling tool I built, to match tutors’ availability and expertise to those needs and spot gaps before I publish the schedule.</li>
+              <li>For the winter quarter, I scheduled 383 paid staff hours per week. I’m working with college leadership to expand the planner’s use across Academic Support.</li>
             </ul>
             <a class="btn planner-link" href="#planner" data-project>See how the planner works <svg aria-hidden="true"><use href="assets/visuals/icons.svg#arrow"/></svg></a>
           </div>
@@ -272,7 +275,7 @@
           <h3>Adjunct Mathematics Instructor</h3>
           <p class="school">Metropolitan Community College</p>
           <div class="role-summary">
-            <p>I teach mathematics in person at MCC, including Basic Arithmetic (MATH 0900).</p>
+            <p>I teach mathematics at all levels through in-person instruction, emphasizing conceptual understanding, mathematical reasoning and independent problem-solving.</p>
             <ul>
               <li>As we work through problems together, I ask students to explain why they chose a method and how they know their answer makes sense.</li>
               <li>I review students’ written work to distinguish a calculation slip from a gap in understanding. That guides my feedback and the practice problems I recommend.</li>
@@ -284,10 +287,10 @@
           <h3>Adjunct Computer Science Instructor</h3>
           <p class="school">Southeast Community College</p>
           <div class="role-summary">
-            <p>I teach computer science online and develop course materials that pair recorded Python demonstrations with programming assignments and written reflections.</p>
+            <p>I teach CSCI 1010 and CSCI 1550 online, combining recorded programming demonstrations, applied coding assignments and written analysis.</p>
             <ul>
               <li>In <strong>CSCI 1010</strong>, I teach recursion and functional programming. In one exercise, students write a test for prime numbers and trace how Python uses it to filter a list.</li>
-              <li>For <strong>CSCI 1550</strong>, I design exercises that ask students to break a program into functions, test different inputs and debug code that runs but gives the wrong result.</li>
+              <li>In <strong>CSCI 1550</strong>, I show students how to break a program into functions, test different inputs and debug code that runs but gives the wrong result.</li>
             </ul>
           </div>
         </article>
