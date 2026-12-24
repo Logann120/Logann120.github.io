@@ -10,7 +10,7 @@
   }
   menu.hidden = false;
   // The button precedes the navigation in mobile keyboard order.
-  const mobile = matchMedia('(max-width:760px)');
+  const mobile = matchMedia('(max-width:1020px)');
   function adapt() {
     openMenu(false);
     const nav = document.querySelector('nav');
@@ -60,24 +60,35 @@
       copy.querySelector('h3').id = 'detail-heading';
       detail.replaceChildren(copy);
       dialog.showModal();
-      dialog.scrollTop = 0;
+      detail.scrollTop = 0;
+    }
+    // Keep each case study shareable. Back and Forward follow the dialog state.
+    function openLinkedProject() {
+      const card = cards.find(c => c.hash === location.hash);
+      if (!card) {
+        if (dialog.open) dialog.close();
+        return;
+      }
+      if (!dialog.open) card.focus({preventScroll: true});
+      showProject(card);
     }
     cards.forEach(card => {
-      card.setAttribute('aria-haspopup','dialog');
+      card.setAttribute('aria-haspopup', 'dialog');
       card.addEventListener('click', e => {
         if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
         e.preventDefault();
+        history.pushState({project: card.hash}, '', card.hash);
         showProject(card);
       });
     });
-    function openLinkedProject() {
-      const card = cards.find(c=>c.hash===location.hash);
-      if (card) {
+    dialog.addEventListener('close', () => {
+      if (!cards.some(card => card.hash === location.hash)) return;
+      if (history.state?.project === location.hash) history.back();
+      else {
         history.replaceState(null, '', '#projects');
-        card.focus();
-        showProject(card);
+        document.querySelector('#projects').scrollIntoView();
       }
-    }
+    });
     dialog.querySelector('button').addEventListener('click', () => dialog.close());
     dialog.addEventListener('click', e => {
       if (e.target !== dialog) return;

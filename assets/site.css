@@ -41,7 +41,7 @@ header {position:sticky;top:0;z-index:4;background:var(--paper);border-bottom:1p
 .brand,.btn,.social a,.link,.reach a,.bottom a {display:inline-flex;align-items:center}
 .brand {gap:11px;letter-spacing:-.036em;font:1.5rem/1.2 var(--serif);-webkit-text-stroke:.45px}
 .brand img {width:43px}
-nav {gap:clamp(24px,3vw,46px);font-size:.96rem}
+nav {gap:clamp(16px,2.1vw,34px);font-size:.96rem}
 nav a {position:relative;padding:12px 0}
 nav a::after {content:"";position:absolute;bottom:5px;left:0;right:0;height:2px;background:var(--teal);transform:scaleX(0);transition:transform .18s}
 nav a[aria-current],nav a:hover,.social a:hover {color:var(--teal)}
@@ -80,17 +80,99 @@ figcaption {gap:21px;justify-content:center;margin-top:2px}
 .figure-label {gap:14px;font-family:var(--mono);font-size:.84rem;color:#455d58;min-width:202px;justify-content:center}
 .figure-number {font-size:.75rem;letter-spacing:.05em;padding-right:14px;border-right:1px solid #a8bcb4}
 .section {padding:80px 0}
-.projects {background:var(--mist);border-block:1px solid var(--line);padding:49px 0 44px}
+.kicker {font-size:clamp(.69rem,1vw,.84rem);letter-spacing:.085em}
+.kicker::before {flex:none}
+.expertise,.publications {background:var(--mist);border-block:1px solid var(--line)}
+.expertise {padding:42px 0 48px}
+.expertise h2 {font-size:clamp(1.9rem,2.7vw,2.5rem)}
+.skills-list {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2.7%;margin-top:26px}
+.skills-list h3 {font:700 1.04rem/1.35 "DM Sans",sans-serif;letter-spacing:-.02em;display:flex;align-items:center;gap:9px}
+.skills-list svg {color:var(--teal);width:24px;height:24px}
+.skills-list p {margin-top:11px;color:var(--text);font-size:.96rem}
+.feature {background:#0d3938;color:var(--paper);padding:clamp(50px,5vw,78px) 0}
+.showcase {display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5.1fr);gap:5.5%;align-items:center}
+.feature .kicker {color:#9de1c7;font-size:clamp(.66rem,.88vw,.81rem)}
+.feature .kicker::before {background:currentColor}
+.feature h2 {margin:16px 0 21px;font-size:clamp(2.1rem,3.3vw,3.1rem)}
+.feature p:not(.kicker) {color:#e1eeea;font-size:1.05rem;margin-top:15px}
+.feature strong {color:#fafcf9}
+.feature .btn {background:#b8ead6;border-color:transparent;margin-top:26px;color:#0d3938;min-height:47px;padding-inline:18px}
+.feature .btn:hover {background:white}
+.preview {display:block;box-shadow:0 18px 36px #021b1b42;border-radius:9px;overflow:hidden}
+.feature figcaption {margin-top:16px;color:#c8e2d9;font-size:.83rem;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.feature figcaption a {display:inline-flex;align-items:center;color:#fff;gap:5px}
+.feature figcaption svg {width:16px;height:16px}
+.feature figcaption a:hover {text-decoration:underline}
+.more-work {padding:66px 0 44px;border-bottom:1px solid var(--line)}
+.extra {margin-top:36px}
+.extra a:last-child {padding-bottom:0}
+.timeline {list-style:none;margin:26px 0;padding:0;font-size:.96rem;font-weight:bold}
+.timeline li {position:relative;padding:0 0 14px 22px}
+.timeline li:not(:last-child)::before {content:"";position:absolute;top:12px;bottom:-12px;left:4px;width:1px;background:var(--fine)}
+.timeline li::after {content:"";position:absolute;left:0;top:8px;width:7px;height:7px;border-radius:50%;background:var(--paper);border:1px solid var(--teal)}
+.timeline li:last-child {padding-bottom:0}
+.timeline li:last-child::after {background:var(--teal)}
+.timeline span {color:var(--teal);font: .83rem var(--mono);margin-right:14px}
+.aside .perspective {font-size:1rem}
+.pub-grid {display:grid;grid-template-columns:1.4fr 1fr;gap:6%;align-items:start;margin-top:42px}
+.book {display:grid;grid-template-columns:36% 1fr;gap:7%;align-items:start}
+.book img {box-shadow:0 13px 20px -10px #17363055,0 1px 3px #17363055;border-radius:2px 5px 5px 2px}
+.pub-grid h3 {margin:9px 0 12px}
+.pub-grid p:not(.tag) {color:var(--text)}
+.pub-grid .subtitle {font-weight:700;margin-bottom:13px}
+.book a {margin-top:20px}
+.puzzles article+article {border-top:1px solid var(--line);margin-top:25px;padding-top:25px}
+.puzzles details {border:none}
+.puzzles summary {justify-content:flex-start;padding:14px 0 0}
+.puzzles details[open]>summary {padding-bottom:12px}
+.cells {display:flex;margin:16px 0 0;align-items:center;font:1.5rem var(--serif)}
+.cells b {display:flex;align-items:center;margin-right:12px;gap:10px;color:var(--teal)}
+.cells span {display:grid;place-items:center;background:var(--paper);border:1px solid var(--fine);width:48px;height:48px;margin-right:-1px}
+#detail p+p:not(.tag),.case-studies p+p {margin-top:12px}
+@media(max-width:1120px) {
+  .skills-list {grid-template-columns:1fr 1fr;gap:24px 6%}
+  .pub-grid {grid-template-columns:1.25fr 1fr;gap:5%}
+  .showcase {gap:4%;grid-template-columns:1fr 1.1fr}
+}
+@media(max-width:1020px) {
+  .showcase {grid-template-columns:100%;gap:34px;width:min(88%,700px)}
+  .pub-grid {grid-template-columns:100%;gap:36px}
+  .book {grid-template-columns:minmax(160px,26%) 1fr;gap:6%}
+  .puzzles {padding-top:32px;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:6%}
+  .puzzles article+article {padding:0;border:none;margin:0}
+}
+@media(max-width:760px) {
+  .expertise {padding:36px 0}
+  .skills-list {grid-template-columns:100%;gap:20px}
+  .skills-list p {margin:5px 0 0 33px;font-size:.94rem}
+  .feature {padding:42px 0}
+  .feature p:not(.kicker) {font-size:1rem}
+  .feature figcaption {font-size:.78rem}
+  .more-work {padding:42px 0 36px}
+  .timeline {clear:both;margin:20px 0}
+  .publications.section {padding:44px 0}
+  .pub-grid {margin-top:28px;gap:28px}
+  .book {grid-template-columns:32% 1fr;gap:18px;align-items:center}
+  .book>div {display:contents}
+  .book img {grid-row:1/4}
+  .book h3,.book p.subtitle,.book a {margin:0}
+  .book h3 {align-self:center}
+  .book p.tag {align-self:end}
+  .book p.subtitle {align-self:start;font-size:.96rem;line-height:1.4}
+  .book p:not(.subtitle,.tag),.book a {grid-column:1/-1}
+  .puzzles {display:block;padding-top:24px}
+  .puzzles article+article {margin-top:24px;padding-top:24px;border-top:1px solid var(--line)}
+}
 .section-top,.bottom {justify-content:space-between;gap:20px}
 .section-top {margin-bottom:32px}
 h2 {font-size:clamp(2.4rem,3.4vw,3.15rem);letter-spacing:-.043em}
 .link,.bottom a {gap:8px;color:var(--teal);font-weight:700;font-size:.97rem}
 .link:hover,.social a:hover,.bottom a:hover,.reach a:hover,.certificates a:hover {text-decoration:underline;text-underline-offset:4px}
 .link svg,.bottom svg {width:18px}
-.project-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2vw,30px)}
+.project-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,2vw,30px)}
 .card {display:block;border-radius:15px;overflow:hidden;background:var(--paper);box-shadow:0 0 0 1px #21433915;height:100%;transition:transform .25s,box-shadow .25s}
 .card:hover {transform:translateY(-5px);box-shadow:0 0 0 1px #1d675633,0 13px 25px #16332c0e}
-.card img {width:100%}
+.card img {width:100%;object-fit:cover;aspect-ratio:640/370}
 .card>div {padding:25px 25px 28px}
 .tag {font-size:.74rem;letter-spacing:.085em}
 h3 {font-size:clamp(1.65rem,2vw,2.05rem);letter-spacing:-.032em}
@@ -102,15 +184,12 @@ summary {text-align:left;display:flex;justify-content:space-between;align-items:
 summary:hover {color:var(--ink)}
 summary::-webkit-details-marker {display:none}
 details[open]>summary svg {transform:rotate(45deg)}
-.archive {margin-top:30px}
-.archive summary {justify-content:center;gap:10px;padding-bottom:8px}
-.archive[open] summary {padding-bottom:20px}
 .extra a {display:grid;align-items:center;grid-template-columns:minmax(210px,30%) 1fr 28px;gap:6%;padding:22px 0;border-top:1px solid var(--line)}
 .extra a span {color:var(--text)}
 .extra a:hover strong {color:var(--teal);text-decoration:underline}
 .split {display:grid;grid-template-columns:33% 1fr;gap:9%}
 .split+.split {border-top:1px solid var(--line)}
-.portrait {margin-top:28px;border-radius:50%;width:88px;aspect-ratio:1;overflow:hidden}
+.portrait {margin-top:28px;border-radius:50%;width:152px;aspect-ratio:1;overflow:hidden}
 .portrait img {width:175%;max-width:none;transform:translate(-24.5%,-4.5%)}
 .aside p {margin:20px 0;max-width:20em;font-size:1.09rem}
 .entries article {padding:32px 0;border-top:1px solid var(--line)}
@@ -142,10 +221,15 @@ footer {background:#0d3938;color:var(--paper)}
 .bottom {border-top:1px solid #40605f;padding:24px 0;color:#d7e2dd;font-size:.9rem}
 .bottom a {font-weight:400;color:inherit}
 .case-studies>article {margin:35px auto;max-width:65ch}
-dialog {width:min(640px,92%);border:none;border-radius:16px;padding:38px 42px;color:var(--ink);background:var(--paper);max-height:90dvh;overscroll-behavior:contain}
+dialog {width:min(640px,92%);border:none;border-radius:16px;padding:0;overflow:hidden;color:var(--ink);background:var(--paper);max-height:90dvh}
 dialog::backdrop {background:#092b2bb0;backdrop-filter:blur(4px)}
 body:has(dialog[open]) {overflow:hidden}
-dialog>button {position:absolute;top:20px;right:20px}
+dialog>button {position:absolute;top:13px;right:18px;z-index:2;background:var(--paper)}
+#detail {padding:0 38px 30px;max-height:calc(90dvh - 62px);margin-top:62px;overflow:auto;overscroll-behavior:contain;outline-offset:-4px}
+#detail .tag {position:absolute;left:38px;top:24px}
+#detail article>h3 {margin-top:0}
+#detail img {margin:14px auto}
+.resources {display:flex;flex-wrap:wrap;gap:0 22px}
 #detail .tag {margin-right:36px}
 #detail h3,.case-studies h3 {font-size:2.2rem;margin:15px 0 20px}
 #detail h4,.case-studies h4 {margin:21px 0 5px}
@@ -188,7 +272,8 @@ dialog>button {position:absolute;top:20px;right:20px}
   .brand img {width:36px}
   nav {gap:18px;font-size:.9rem}
   .nav-contact {padding:0 13px;gap:8px;font-size:.88rem;min-height:39px}
-  .kicker {font-size:.74rem}
+  .kicker {font-size:.66rem;gap:8px;letter-spacing:.04em}
+  .kicker::before {width:19px}
   .lede {font-size:1.05rem}
   .actions {margin-top:26px;gap:10px}
   .actions .btn {gap:9px;font-size:.93rem;padding:0 16px;min-height:48px}
@@ -200,10 +285,10 @@ dialog>button {position:absolute;top:20px;right:20px}
   .card h3 svg {width:17px}
   .tag {letter-spacing:.05em;font-size:.64rem}
   .section {padding:58px 0}
-  .projects {padding:46px 0 30px}
+
   .reach a {font-size:1rem}
 }
-@media(max-width:760px) {
+@media(max-width:1020px) {
   :root {--bar:68px}
   .wrap {width:min(88%,560px)}
   .bar {gap:10px;width:90%}
@@ -218,10 +303,20 @@ dialog>button {position:absolute;top:20px;right:20px}
   .bar:has(.menu[hidden]) {height:auto;flex-wrap:wrap;padding:16px 0}
   .bar:has(.menu[hidden]) nav {order:3;width:100%;position:static;flex-direction:row;justify-content:space-between;box-shadow:none;padding:0;border:0;font-size:.9rem}
   .bar:has(.menu[hidden]) nav a {border:0;padding:4px 0}
+  nav {max-height:calc(100dvh - var(--bar));overflow:auto}
+  .bar:has(.menu[hidden]) nav {flex-wrap:wrap;gap:6px 16px}
+}
+@media(min-width:761px) and (max-width:1020px) {
+  .wrap {width:90%}
+  .showcase {width:min(88%,700px)}
+  nav {left:0;right:0}
+}
+@media(max-width:760px) {
   .intro {grid-template-columns:100%;gap:20px;padding:48px 0 36px}
   h1 {font-size:clamp(2.58rem,12.75vw,4.75rem);margin:14px 0 18px}
-  .kicker {font-size:.76rem;gap:10px;letter-spacing:.1em}
-  .kicker::before {width:27px}
+  .kicker {font-size:clamp(.61rem,2.52vw,.76rem);gap:9px;letter-spacing:.055em}
+  .kicker::before {width:19px}
+  .feature .kicker {font-size:clamp(.6rem,2.6vw,.74rem)}
   .lede {font-size:clamp(1rem,4.25vw,1.16rem);line-height:1.56;max-width:none}
   .actions {margin-top:24px;gap:12px}
   .actions .btn {padding-inline:19px}
@@ -237,9 +332,10 @@ dialog>button {position:absolute;top:20px;right:20px}
   h2 {font-size:clamp(1.82rem,7.5vw,2.6rem)}
   .section-top .link {font-size:.86rem;gap:4px}
   .section-top svg {width:15px}
-  .projects {padding-top:40px}
+
   .project-grid,.split {grid-template-columns:100%;gap:26px}
   .card>div {padding:22px}
+  .card img {aspect-ratio:640/370}
   .card h3 {font-size:1.52rem}
   .card p:last-child {font-size:1rem}
   .tag {font-size:.72rem}
@@ -247,7 +343,7 @@ dialog>button {position:absolute;top:20px;right:20px}
   .extra span {grid-area:2/1/3/3}
   .split {padding:46px 0;gap:34px}
   .aside p {max-width:none;font-size:1rem;margin:16px 0}
-  .portrait {float:left;width:68px;margin:18px 18px 8px 0}
+  .portrait {float:left;width:104px;margin:18px 18px 8px 0}
   .aside .link {clear:both;display:flex;width:fit-content}
   .entries article {padding-block:26px}
   .entries article p:last-child,.role-summary {font-size:1rem}
@@ -259,13 +355,14 @@ dialog>button {position:absolute;top:20px;right:20px}
   .reach button {width:37px;height:37px}
   .reach>div {gap:13px;margin-bottom:14px}
   .bottom,.bottom a {font-size:.82rem}
-  dialog {padding:34px 24px 26px}
-  dialog>button {top:12px;right:12px}
+  #detail {padding:0 22px 24px}
+  #detail .tag {left:22px;right:22px}
+  dialog>button {top:10px;right:12px}
   #detail h3 {font-size:1.8rem}
   .example {padding:14px 16px}
   .metrics {margin-inline:-8px}
   .metrics dt {font-size:.76rem}
-  .metrics dd {font-size:1.45rem}
+  .metrics dd {font-size:clamp(1.05rem,5.4vw,1.45rem)}
   #detail .tag {font-size:.68rem}
   #detail .link {font-size:.92rem}
 }
@@ -295,6 +392,8 @@ dialog>button {position:absolute;top:20px;right:20px}
   .actions,.social,.reach>div {flex-wrap:wrap}
   .actions .btn {padding-inline:12px;gap:6px}
   .brand {font-size:1.12rem}
+  .kicker::before {display:none}
+  .book {gap:12px}
 }
 @media(prefers-reduced-motion:no-preference) {
   html {scroll-behavior:smooth}
@@ -304,10 +403,11 @@ dialog>button {position:absolute;top:20px;right:20px}
 }
 @media print {
   header,footer button,.actions,.plot,.archive,.case-studies,.card img,.aside .link,.planner-link,dialog {display:none!important}
-  .intro,.split,.contact-main,.project-grid {display:block}
+  .intro,.split,.contact-main,.project-grid,.showcase {display:block}
+  .showcase figure,.showcase a {display:none}
   .section,.intro,.contact-main {padding:18px 0}
   .card {box-shadow:none}
-  .section,.card,footer {background:white;color:var(--ink)}
+  .feature,.feature strong,.feature p:not(.kicker),.section,.card,footer {background:white;color:var(--ink)}
   footer p,.reach a,.bottom {color:var(--ink)!important}
   article {break-inside:avoid}
 }
