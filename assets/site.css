@@ -117,7 +117,13 @@ details[open]>summary svg {transform:rotate(45deg)}
 .entries>article:first-child {border:0;padding-top:3px}
 .date {margin-bottom:10px;font-size:.8rem}
 .school {font-weight:700;margin:8px 0 12px}
-.entries article p:last-child {font-size:1.055rem;max-width:62ch}
+.entries article p:last-child,.teaching {font-size:1.055rem;max-width:62ch}
+.teaching {color:var(--text)}
+.teaching ul {margin:10px 0 0;padding-inline-start:1.25em}
+.teaching li {padding-inline-start:.25em}
+.teaching li+li {margin-top:8px}
+.teaching li::marker {color:var(--teal)}
+.teaching strong {color:var(--ink);white-space:nowrap}
 .earlier article:first-of-type {padding-top:10px}
 .certificates a {display:block;padding:12px 0;border-top:1px solid var(--line)}
 .certificates a::after {content:" ↗";color:var(--teal)}
@@ -242,7 +248,7 @@ dialog>button {position:absolute;top:20px;right:20px}
   .portrait {float:left;width:68px;margin:18px 18px 8px 0}
   .aside .link {clear:both;display:flex;width:fit-content}
   .entries article {padding-block:26px}
-  .entries article p:last-child {font-size:1rem}
+  .entries article p:last-child,.teaching {font-size:1rem}
   .entries summary {padding-bottom:0}
   .entries details[open] summary {padding-bottom:20px}
   .contact-main {padding:46px 0;display:grid;grid-template-columns:100%;gap:36px}
