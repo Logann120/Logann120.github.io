@@ -124,7 +124,8 @@ details[open]>summary svg {transform:rotate(45deg)}
 .role-summary li+li {margin-top:8px}
 .role-summary li::marker {color:var(--teal)}
 .role-summary strong {color:var(--ink);white-space:nowrap}
-.role-summary a {color:var(--teal);font-weight:700;text-decoration:underline;text-underline-offset:.18em}
+.planner-link {margin-top:18px;min-height:44px;padding:9px 16px;gap:10px;font-size:.94rem;color:var(--teal);border-color:currentColor;background:var(--mist)}
+.planner-link svg {flex:none}
 .earlier article:first-of-type {padding-top:10px}
 .certificates a {display:block;padding:12px 0;border-top:1px solid var(--line)}
 .certificates a::after {content:" ↗";color:var(--teal)}
@@ -302,7 +303,7 @@ dialog>button {position:absolute;top:20px;right:20px}
   * {transition:none!important}
 }
 @media print {
-  header,footer button,.actions,.plot,.archive,.case-studies,.card img,.aside .link,dialog {display:none!important}
+  header,footer button,.actions,.plot,.archive,.case-studies,.card img,.aside .link,.planner-link,dialog {display:none!important}
   .intro,.split,.contact-main,.project-grid {display:block}
   .section,.intro,.contact-main {padding:18px 0}
   .card {box-shadow:none}
