@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 370" fill="none">
+  <title>Comparing the payouts for two retail offers</title>
+  <desc>The promotion wins the first offer by $500. The guarantee wins the second by $500.</desc>
+  <defs>
+    <filter id="shade" x="-25%" y="-30%" width="150%" height="170%">
+      <feDropShadow dx="2" dy="10" stdDeviation="10" flood-color="#153d34" flood-opacity=".23"/>
+    </filter>
+    <linearGradient id="brass" x2="1" y2=".15">
+      <stop stop-color="#a66323"/><stop offset=".32" stop-color="#ffc776"/><stop offset=".73" stop-color="#c78637"/><stop offset="1" stop-color="#986027"/>
+    </linearGradient>
+  </defs>
+  <g filter="url(#shade)" transform="rotate(5 320 185)">
+    <rect x="71" y="62" width="494" height="259" rx="6" fill="#e6f2ed"/>
+    <path d="M87 298h461" stroke="#b9d9ca" stroke-width="2"/>
+  </g>
+  <g transform="translate(69 52) rotate(-4 250 130)">
+    <rect width="502" height="262" rx="6" fill="#fffcf3" filter="url(#shade)"/>
+    <path d="M23 77H479M23 83H479M23 161H479M23 239H479" stroke="#aac5b9" stroke-width="1.6"/>
+    <path d="M188 24V239M336 24V239" stroke="#cbdad1" stroke-width="1.5"/>
+    <g fill="#194f47" font-family="Georgia, serif" text-anchor="middle" font-size="30" font-style="italic">
+      <text x="262" y="58">Offer 1</text>
+      <text x="408" y="58">Offer 2</text>
+    </g>
+    <g font-family="Georgia, serif" fill="#1b3738" font-size="28">
+      <text x="25" y="132">Promotion</text>
+      <text x="25" y="210">Guarantee</text>
+      <g text-anchor="middle" font-size="30">
+        <text x="262" y="132">$13,000</text><text x="408" y="132">$12,000</text>
+        <text x="262" y="210">$12,500</text><text x="408" y="210">$12,500</text>
+      </g>
+    </g>
+    <g stroke="#c14c24" stroke-width="3.7" stroke-linecap="round">
+      <path d="M282 98C245 89 193 100 196 125S258 156 298 145C338 134 335 103 294 97Q268 91 243 96"/>
+      <path d="M440 177C401 164 342 177 341 203C340 225 395 234 439 224C482 214 489 185 446 177Q422 171 399 175"/>
+    </g>
+    <path d="M60 0V-7Q60-24 76-24T92-7V41Q92 55 81 55T70 41V4" stroke="url(#brass)" stroke-width="5" stroke-linecap="round" transform="rotate(-9 76 0)"/>
+  </g>
+</svg>
