@@ -184,18 +184,7 @@ h2 {font-size:clamp(2.2rem,3.1vw,2.9rem)}
 h3 {font-size:clamp(1.5rem,1.82vw,1.86rem);letter-spacing:-.028em}
 .card h3 {display:flex;align-items:center;justify-content:space-between;gap:6px;margin:12px 0;font-size:clamp(1.24rem,1.76vw,1.63rem)}
 .card h3 svg {color:var(--teal)}
-.card p:last-of-type,.entries article p:last-child,.aside p,.case-studies article p:not(.tag),#detail p:not(.tag) {color:var(--text)}
-#ai-evaluation {grid-column:1/-1;scroll-margin-top:6rem}
-#ai-evaluation img {background:linear-gradient(to bottom right,#cce9db,#82bcab)}
-#evaluation-link {display:block;margin-top:17px;line-height:1.4;text-wrap:balance}
-#evaluation-link svg {display:inline;vertical-align:-.28em;margin-left:.25em}
-#ai-evaluation h3 {text-wrap:balance}
-#ai-evaluation .card:hover .link {text-decoration:underline;text-underline-offset:4px}
-@media screen and (min-width:761px) {
-  #ai-evaluation .card {display:grid;grid-template-columns:1fr 1fr;align-items:center}
-  #ai-evaluation img {height:100%;min-height:0;object-fit:contain}
-  #ai-evaluation .card>div {padding:clamp(23px,3vw,45px)}
-}
+.card p:last-child,.entries article p:last-child,.aside p,.case-studies article p:not(.tag),#detail p:not(.tag) {color:var(--text)}
 details {border-top:1px solid var(--line)}
 summary {text-align:left;display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:700;padding:20px 0;cursor:pointer;color:var(--teal);list-style:none}
 summary:hover {color:var(--ink)}
@@ -294,7 +283,7 @@ dialog>button {position:absolute;top:13px;right:18px;z-index:2;background:var(--
   .social {margin-top:23px}
   .social a {font-size:.88rem;gap:7px}
   .card>div {padding:19px 16px}
-  .card p:last-of-type {font-size:.94rem}
+  .card p:last-child {font-size:.94rem}
   .card h3 {font-size:1.19rem}
   .card h3 svg {width:17px}
   .tag {letter-spacing:.05em;font-size:.64rem}
@@ -358,7 +347,7 @@ dialog>button {position:absolute;top:13px;right:18px;z-index:2;background:var(--
   .card>div {padding:22px}
   .card img {aspect-ratio:640/370}
   .card h3 {font-size:1.4rem}
-  .card p:last-of-type {font-size:1rem}
+  .card p:last-child {font-size:1rem}
   .tag {font-size:.72rem}
   .extra a {grid-template-columns:1fr 24px;gap:7px}
   .extra span {grid-area:2/1/3/3}
@@ -430,4 +419,75 @@ dialog>button {position:absolute;top:13px;right:18px;z-index:2;background:var(--
   .feature,.feature strong,.feature p:not(.kicker),.section,.card,footer {background:white;color:var(--ink)}
   footer p,.reach a,.bottom {color:var(--ink)!important}
   article {break-inside:avoid}
+}
+
+/* Independent AI evaluation service */
+.consulting {
+  --service-ink:#fff;
+  --service-text:#e1e9f5;
+  --service-accent:#b3ccff;
+  --service-line:#46607e;
+  color:var(--service-ink);background:#10243f;
+  padding:clamp(52px,5.2vw,78px) 0;
+}
+.consulting .wrap {display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:8%;align-items:center}
+.consulting h2 {margin:16px 0 21px;font-size:clamp(1.9rem,3vw,2.75rem)}
+.service-label {display:flex;gap:12px;align-items:center;color:var(--service-accent);font:700 .76rem/1.45 "DM Sans",sans-serif;letter-spacing:.115em;text-transform:uppercase}
+.service-label svg {fill:currentColor;stroke:none;width:29px;height:26px}
+.service p:not(.service-label) {font-size:1.05rem;color:var(--service-text);text-wrap:pretty}
+.service p+p {margin-top:14px}
+.consulting .btn {margin-top:25px;background:var(--service-text);border:none;color:#10243f;min-height:46px;padding:10px 18px;font-size:.97rem;gap:10px}
+.consulting .btn:hover {background:#fff}
+.consulting a:focus-visible {outline-color:#ffbf7e}
+.consulting .link {color:var(--service-accent);padding:9px 0;margin-top:10px}
+.study-excerpt {border-top:2px solid var(--service-accent)}
+.study-excerpt table {width:100%;border-collapse:collapse;text-align:left;font-variant-numeric:tabular-nums}
+.study-excerpt caption {text-align:left;padding:17px 0 12px;font-size:1.14rem;font-weight:700}
+.study-excerpt caption span {float:right;font-size:.88rem;font-weight:400;line-height:2;color:var(--service-accent)}
+.study-excerpt th,.study-excerpt td {border-bottom:1px solid var(--service-line);padding:13px 0;font-weight:400;line-height:1.4}
+.study-excerpt th:not(:first-child),.study-excerpt td {text-align:right;padding-left:12px}
+.study-excerpt thead th {font-size:.87rem;color:var(--service-accent)}
+.study-excerpt td {font-weight:700}
+.study-excerpt p {margin-top:19px;color:var(--service-text);font-size:.94rem;text-wrap:pretty}
+@media(min-width:1021px) {
+  nav {gap:clamp(14px,calc(5vw - 37px),30px)}
+  nav a,.brand,.nav-contact {white-space:nowrap}
+}
+@media(min-width:1021px) and (max-width:1220px) {
+  .bar {gap:14px;width:92%}
+  nav {font-size:.91rem}
+  .brand {gap:8px;font-size:1.2rem}
+  .brand img {width:36px}
+  .nav-contact {padding-inline:14px;gap:9px}
+}
+@media(max-width:1020px) {
+  .consulting .wrap {gap:5%}
+  .consulting h2 {font-size:clamp(1.65rem,3.38vw,2.2rem)}
+  .service p:not(.service-label) {font-size:1rem}
+  .study-excerpt table {font-size:.94rem}
+}
+@media(max-width:850px) {
+  .consulting {padding:42px 0}
+  .consulting .wrap {width:min(88%,620px);grid-template-columns:minmax(0,1fr);gap:36px}
+  .consulting h2 {font-size:clamp(1.68rem,6.7vw,2.15rem);margin:15px 0}
+  .service-label {font-size:.71rem;gap:10px}
+  .service-label svg {width:25px;height:23px}
+  .consulting .btn {margin-top:20px}
+  .study-excerpt caption {padding-top:14px}
+  .study-excerpt th,.study-excerpt td {padding-block:11px}
+  .study-excerpt p {margin-top:16px}
+}
+@media(max-width:425px) {
+  .study-excerpt thead th {font-size:.82rem}
+  .study-excerpt th:not(:first-child),.study-excerpt td {padding-left:8px}
+  .study-excerpt table {font-size:.89rem}
+  .study-excerpt td {white-space:nowrap}
+  .study-excerpt caption {font-size:1.04rem}
+  .study-excerpt caption span {font-size:.82rem}
+}
+@media print {
+  .consulting {--service-ink:var(--ink);--service-text:var(--text);--service-accent:var(--teal);--service-line:var(--line);background:white;padding:20px 0;break-inside:avoid}
+  .consulting .wrap {display:block}
+  .consulting .btn,.consulting .link {display:none}
+  .study-excerpt {margin-top:18px}
 }

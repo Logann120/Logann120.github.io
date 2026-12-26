@@ -18,7 +18,7 @@
   <link rel="icon" href="assets/visuals/mark.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/LibreBaskerville_400Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/DMSans_400Regular.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/site.css?v=de27827d4a">
+  <link rel="stylesheet" href="assets/site.css?v=cc2193ef55">
   <script defer src="assets/surfaces.js"></script>
   <script defer src="assets/portfolio.js?v=aefd23145d"></script>
 </head>
@@ -29,6 +29,7 @@
       <a class="brand" href="#top" aria-label="Logan Noonan home"><img width="43" height="40" alt="" src="assets/visuals/mark.svg">Logan Noonan</a>
       <nav id="navigation" aria-label="Main">
         <a href="#about" aria-current="location">About</a>
+        <a href="#ai-evaluation">AI Evaluation</a>
         <a href="#skills">Skills</a>
         <a href="#projects">Projects</a>
         <a href="#experience">Experience</a>
@@ -77,6 +78,31 @@
         </figcaption>
       </figure>
     </section>
+    <section id="ai-evaluation" class="consulting" aria-labelledby="evaluation-title">
+      <div class="wrap">
+        <div class="service">
+          <p class="service-label"><svg width="32" height="28" viewBox="0 0 36 32" aria-hidden="true"><path d="M0 4H26L20 14H0ZM10 18H36V28H4Z"/></svg>Independent consulting</p>
+          <h2 id="evaluation-title">AI decision evaluation</h2>
+          <p>I help teams test whether changing an AI model or prompt leads to better decisions. In my retail evaluation, agents decide whether to take a guaranteed payment or run a promotion in-house.</p>
+          <p>Your team tests two versions of its agent on 12 fictional offers. I check each choice against the best possible payout and deliver a report and scored workbook showing recurring errors and their simulated cost.</p>
+          <a class="btn" href="https://noonanevaluations.pages.dev/">Explore the evaluation <svg aria-hidden="true"><use href="assets/visuals/icons.svg#external"/></svg></a>
+        </div>
+        <div class="study-excerpt">
+          <table aria-describedby="study-method">
+            <caption>Sample results <span>Internal study</span></caption>
+            <thead>
+              <tr><th scope="col">Higher payout</th><th scope="col">Correct choices</th><th scope="col">Errors</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Guaranteed payment</th><td>27 of 27</td><td>0</td></tr>
+              <tr><th scope="row">In-house promotion</th><td>12 of 27</td><td>15</td></tr>
+            </tbody>
+          </table>
+          <p id="study-method">Three agent setups evaluated six offers three times each. All 15 errors came from taking the guarantee when the promotion paid more.</p>
+          <a class="link" href="https://noonanevaluations.pages.dev/#report">Read the sample report <svg aria-hidden="true"><use href="assets/visuals/icons.svg#external"/></svg></a>
+        </div>
+      </div>
+    </section>
     <section class="expertise" id="skills" aria-labelledby="skills-title">
       <div class="wrap">
         <h2 id="skills-title">Skills &amp; expertise</h2>
@@ -124,17 +150,6 @@
           <a href="https://github.com/Logann120" class="link">View GitHub <svg aria-hidden="true"><use href="assets/visuals/icons.svg#external"/></svg></a>
         </div>
         <div class="project-grid">
-          <article id="ai-evaluation">
-            <a class="card" href="https://noonanevaluations.pages.dev/" aria-labelledby="evaluation-title evaluation-link">
-              <img src="assets/visuals/decision-offers.svg" width="640" height="370" alt="In the sample, a $13,000 promotion beats the $12,500 guarantee. After one rule changes, the promotion pays $12,000 and the guarantee wins.">
-              <div>
-                <p class="tag">Mathematical optimization · Python</p>
-                <h3 id="evaluation-title">AI Decision Evaluation</h3>
-                <p>I built a test that asks AI agents to choose between a guaranteed payment and a retail promotion. I check each recommendation against a proven optimum, flag gaps in the reasoning and measure the simulated cost of mistakes.</p>
-                <span class="link" id="evaluation-link">Explore the evaluation and sample results&nbsp;<svg aria-hidden="true"><use href="assets/visuals/icons.svg#external"/></svg></span>
-              </div>
-            </a>
-          </article>
           <article>
             <a class="card" href="#mathforge" data-project>
               <img src="assets/visuals/algebra.svg" width="640" height="370" alt="">
